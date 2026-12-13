@@ -16,7 +16,7 @@ GitHub shows `index.html` as source code, so to browse online use the links in t
 
 - All names, phone numbers, wages and jobs in the pictures are made-up sample data.
 - The pictures are static: forms and buttons inside them do not work.
-- Both applications are shown in light theme. The mobile app starts in dark theme.
+- Both applications are shown in light theme, which they start in.
 - Long mobile screens show only the first screenful.
 - The pictures were taken on 13 December 2026 and do not update when the applications change.
 
