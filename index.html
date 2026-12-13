@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KaamSetu screen guide</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,Segoe UI,sans-serif;background:#f1f5f9;color:#0f172a;display:grid;grid-template-columns:270px 1fr;min-height:100vh}
+nav{background:#fff;border-right:1px solid #e2e8f0;padding:18px 12px;height:100vh;overflow:auto;position:sticky;top:0}
+h1{font-size:18px;margin:0 8px 2px}nav p{margin:0 8px 8px;color:#64748b;font-size:12px}h2{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#64748b;margin:18px 8px 6px}
+button{font:inherit;cursor:pointer;border:1px solid transparent;background:none;border-radius:8px;color:inherit}
+nav button{display:block;width:100%;text-align:left;padding:6px 10px;font-size:13.5px}nav button:hover{background:#eff6ff}nav button.on{background:#2563eb;color:#fff;font-weight:600}
+main{padding:22px 28px;min-width:0}.head{display:flex;gap:16px;align-items:start;justify-content:space-between;flex-wrap:wrap}.head h3{margin:0;font-size:24px}.head p{margin:4px 0 0;color:#475569;max-width:70ch}
+.step{font-size:12px;font-weight:700;color:#2563eb;min-height:18px}.bar button{border-color:#cbd5e1;background:#fff;padding:8px 16px;font-weight:600}.bar button:hover{border-color:#2563eb;color:#1d4ed8}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;margin-top:18px;align-items:start}
+figure{margin:0}figcaption{font-size:12px;font-weight:700;color:#64748b;margin-bottom:6px}
+.frame{background:#fff;border:1px solid #cbd5e1;border-radius:12px;overflow:auto;max-height:calc(100vh - 190px)}.phone{border:9px solid #0f172a;border-radius:34px}img{display:block;width:100%}
+@media(max-width:900px){body{grid-template-columns:1fr}nav{position:static;height:auto;max-height:40vh}.shots{grid-template-columns:1fr}.phone{max-width:320px}}
+</style></head><body>
+<nav><h1>KaamSetu screen guide</h1><p>33 screens, web and mobile, with sample data. Use the arrow keys to move.</p><div id="menu"></div></nav>
+<main>
+  <div class="head"><div><div class="step" id="step"></div><h3 id="title"></h3><p id="about"></p></div>
+    <div class="bar"><button id="prev">&larr; Previous</button> <button id="next">Next &rarr;</button></div></div>
+  <div class="shots">
+    <figure><figcaption>Web application (click the picture to open it full size)</figcaption><div class="frame" id="webframe"><a id="weblink" target="_blank"><img id="web" alt=""></a></div></figure>
+    <figure><figcaption>Mobile application</figcaption><div class="frame phone"><img id="mobile" alt=""></div></figure>
+  </div>
+</main>
+<script>
+const screens=[{"id":"signin","role":"GUEST","title":"Sign in","about":"Enter a phone number, receive a one-time code and choose worker or employer. No passwords."},{"id":"guest-jobs","role":"GUEST","title":"Browse jobs without an account","about":"Visitors can search and filter open jobs. Signing in is needed to apply."},{"id":"w-overview","role":"WORKER","title":"Home","about":"Switch \"Available today\" on with a 10–15 km travel radius, see your booking counts and pick a type of work."},{"id":"w-jobs","role":"WORKER","title":"Find jobs","about":"Search, filter by category, sort or look near your location, then apply."},{"id":"w-applications","role":"WORKER","title":"My applications","about":"Follow each application: applied, shortlisted, selected or rejected."},{"id":"w-chat","role":"WORKER","title":"Chat list","about":"Conversations with employers. Unread ones are marked."},{"id":"w-thread","role":"WORKER","title":"Chat and Confirm Hire","about":"Read the offered wage, date and time, then accept or decline inside the chat."},{"id":"w-bookings","role":"WORKER","title":"Bookings","about":"Confirm, cancel, start and finish work with a code, rate the employer and open receipts."},{"id":"w-notifications","role":"WORKER","title":"Notifications","about":"Job matches, hire offers and booking updates."},{"id":"w-profile","role":"WORKER","title":"Profile and verification","about":"Name, skills, area, language and photo; request the verified badge; export or delete your data."},{"id":"w-safety","role":"WORKER","title":"Safety","about":"Your reports and blocked users."},{"id":"e-overview","role":"EMPLOYER","title":"Home","about":"Hiring at a glance, shortcuts and categories."},{"id":"e-myjobs","role":"EMPLOYER","title":"My jobs","about":"Post, publish, edit, close or delete jobs."},{"id":"e-post","role":"EMPLOYER","title":"Post a job","about":"Category, description, location, date, shift, wage and number of workers."},{"id":"e-applicants","role":"EMPLOYER","title":"Applicants","about":"See who applied, message, shortlist, reject or select."},{"id":"e-sites","role":"EMPLOYER","title":"Sites","about":"Your work locations with the jobs and bookings at each one."},{"id":"e-available","role":"EMPLOYER","title":"Available today","about":"Workers free today, with distance and rating. Message them directly."},{"id":"e-thread","role":"EMPLOYER","title":"Chat and Confirm Hire","about":"Send or change the hire terms and see whether the worker accepted."},{"id":"e-bookings","role":"EMPLOYER","title":"Bookings","about":"Attendance, no-show, payment, rating, receipt and rebooking."},{"id":"e-billing","role":"EMPLOYER","title":"Billing","about":"Booking fees, plans and payment records."},{"id":"e-notifications","role":"EMPLOYER","title":"Notifications","about":"New applicants and booking updates."},{"id":"e-profile","role":"EMPLOYER","title":"Profile and verification","about":"Business details and the verified badge."},{"id":"e-safety","role":"EMPLOYER","title":"Safety","about":"Your reports and blocked users."},{"id":"a-overview","role":"ADMIN","title":"Metrics","about":"Marketplace numbers for a date range, with CSV exports."},{"id":"a-jobs","role":"ADMIN","title":"Jobs","about":"Every job posting."},{"id":"a-bookings","role":"ADMIN","title":"Bookings and disputes","about":"Review bookings and resolve disputed ones."},{"id":"a-moderation","role":"ADMIN","title":"Moderation","about":"Handle reports and approve or hide reviews."},{"id":"a-verifications","role":"ADMIN","title":"Verifications","about":"Approve or reject verification requests."},{"id":"a-people","role":"ADMIN","title":"People","about":"Accounts and profiles; suspend or reactivate."},{"id":"a-billing","role":"ADMIN","title":"Plans and billing","about":"Set plans and fees, and settle billing records."},{"id":"a-catalog","role":"ADMIN","title":"Catalog","about":"Add, edit, disable and enable job categories and service areas."},{"id":"a-audit","role":"ADMIN","title":"Audit log","about":"Who did what, and when."},{"id":"a-notifications","role":"ADMIN","title":"Notifications","about":"Messages for administrators."}],roles=[["GUEST","Visitor and sign-in"],["WORKER","Worker"],["EMPLOYER","Employer"],["ADMIN","Administrator"]],flows=[["Hire a worker",["e-post","w-jobs","e-applicants","e-thread","w-thread","w-bookings","e-bookings","e-billing"]],["Find help for today",["w-overview","e-available","e-thread","w-thread"]],["Stay safe",["w-safety","a-moderation","a-people"]],["Set up the marketplace",["a-catalog","a-verifications","a-billing","a-overview"]]];
+const byId=Object.fromEntries(screens.map(s=>[s.id,s])),$=id=>document.getElementById(id),menu=$('menu');
+let list=[],index=0,flow='';
+function group(heading){const h=document.createElement('h2');h.textContent=heading;menu.append(h)}
+function item(label,key,go){const b=document.createElement('button');b.textContent=label;b.dataset.key=key;b.onclick=go;menu.append(b)}
+group('Walkthroughs');
+flows.forEach(([name,ids],i)=>item(name,'flow'+i,()=>{flow='flow'+i;list=ids;show(0)}));
+roles.forEach(([role,heading])=>{group(heading);screens.filter(s=>s.role===role).forEach(s=>item(s.title,s.id,()=>{flow='';list=screens.map(x=>x.id);show(list.indexOf(s.id))}))});
+function show(i){
+  index=(i+list.length)%list.length;const s=byId[list[index]];
+  const role=roles.find(r=>r[0]===s.role)[1];
+  $('step').textContent=flow?flows[+flow.slice(4)][0]+' · step '+(index+1)+' of '+list.length+' · '+role:role;
+  $('title').textContent=s.title;$('about').textContent=s.about;
+  $('web').src=$('weblink').href='web/'+s.id+'.png';$('mobile').src='mobile/'+s.id+'.png';
+  $('web').alt='Web: '+s.title;$('mobile').alt='Mobile: '+s.title;$('webframe').scrollTop=0;
+  menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.key===(flow||s.id)));
+  history.replaceState(null,'','#'+s.id);
+}
+$('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(index+1);if(e.key==='ArrowLeft')show(index-1)});
+list=screens.map(s=>s.id);show(Math.max(0,list.indexOf(location.hash.slice(1))));
+</script></body></html>
